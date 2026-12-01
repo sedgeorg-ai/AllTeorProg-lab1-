@@ -1,0 +1,22 @@
+test_01_scan_pattern (test_selfcheck.FileExchangeChecks.test_01_scan_pattern) ... ok
+test_02_sha256 (test_selfcheck.FileExchangeChecks.test_02_sha256) ... ok
+test_03_exchange (test_selfcheck.FileExchangeChecks.test_03_exchange) ... ok
+test_04_corrupted_file_is_rejected (test_selfcheck.FileExchangeChecks.test_04_corrupted_file_is_rejected) ... ok
+test_05_csv_report (test_selfcheck.FileExchangeChecks.test_05_csv_report) ... ok
+test_csv_unicode_round_trip_and_empty_report (test_exchange_edges.ExchangeEdgeChecks.test_csv_unicode_round_trip_and_empty_report) ... ok
+test_existing_inbox_file_is_not_overwritten (test_exchange_edges.ExchangeEdgeChecks.test_existing_inbox_file_is_not_overwritten) ... ok
+test_existing_outbox_package_is_not_overwritten (test_exchange_edges.ExchangeEdgeChecks.test_existing_outbox_package_is_not_overwritten) ... ok
+test_hash_multiple_chunks_and_empty_file (test_exchange_edges.ExchangeEdgeChecks.test_hash_multiple_chunks_and_empty_file) ... ok
+test_invalid_manifest_and_zip (test_exchange_edges.ExchangeEdgeChecks.test_invalid_manifest_and_zip) ... ok
+test_minimum_size_and_sort_ties (test_exchange_edges.ExchangeEdgeChecks.test_minimum_size_and_sort_ties) ... ok
+test_missing_entry_and_unsupported_version (test_exchange_edges.ExchangeEdgeChecks.test_missing_entry_and_unsupported_version) ... ok
+test_round_trip_binary_unicode_and_manifest (test_exchange_edges.ExchangeEdgeChecks.test_round_trip_binary_unicode_and_manifest) ... ok
+test_unsafe_names (test_exchange_edges.ExchangeEdgeChecks.test_unsafe_names) ... ok
+test_wrong_hash_with_correct_size (test_exchange_edges.ExchangeEdgeChecks.test_wrong_hash_with_correct_size) ... ok
+test_wrong_recipient (test_exchange_edges.ExchangeEdgeChecks.test_wrong_recipient) ... ok
+test_wrong_size (test_exchange_edges.ExchangeEdgeChecks.test_wrong_size) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.063s
+
+OK

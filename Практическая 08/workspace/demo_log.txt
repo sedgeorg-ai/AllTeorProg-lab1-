@@ -1,0 +1,48 @@
+$ python file_exchange_starter.py prepare
+Учебные файлы в .\workspace\data
+
+$ python file_exchange_starter.py scan --pattern *.txt --min-size 45
+[
+  {
+    "name": "log.txt",
+    "relative_path": "log.txt",
+    "size_bytes": 63,
+    "modified": "2026-11-28T13:58:00"
+  },
+  {
+    "name": "notes.txt",
+    "relative_path": "notes.txt",
+    "size_bytes": 88,
+    "modified": "2026-11-28T13:58:00"
+  },
+  {
+    "name": "task.txt",
+    "relative_path": "nested\\task.txt",
+    "size_bytes": 105,
+    "modified": "2026-11-28T13:58:00"
+  }
+]
+
+$ python file_exchange_starter.py pack --file notes.txt --sender team_North --recipient team_South
+.\workspace\outbox\team_North__team_South__notes.zip
+
+$ python tamper_demo.py workspace/outbox/team_North__team_South__notes.zip
+workspace\outbox\corrupted_team_North__team_South__notes.zip
+
+$ python file_exchange_starter.py receive --package workspace/outbox/corrupted_team_North__team_South__notes.zip --recipient team_South
+Операция отклонена. SHA-256 не совпадает с манифестом
+
+$ python file_exchange_starter.py receive --package workspace/outbox/team_North__team_South__notes.zip --recipient team_South
+.\workspace\inbox\notes.txt
+
+$ python file_exchange_starter.py pack --file log.txt --sender team_South --recipient team_North
+.\workspace\outbox\team_South__team_North__log.zip
+
+$ python file_exchange_starter.py receive --package workspace/outbox/team_South__team_North__log.zip --recipient team_North
+.\workspace\inbox\log.txt
+
+$ python file_exchange_starter.py report
+.\workspace\report.csv
+
+notes.txt — исходный и принятый SHA-256 совпадают: 453e12c1b57173b917502d711125d74e855cdca887fa105ac496bcc8d24367dc
+log.txt — исходный и принятый SHA-256 совпадают: e1b207e4d547fe18e432f4273ae8be961c20e780a7591a58836b506dade43e45
